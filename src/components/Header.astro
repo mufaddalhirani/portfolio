@@ -6,6 +6,7 @@ const { current } = Astro.props
 
 const links = [
   { href: url('#work'), label: 'Work', key: 'work' },
+  { href: url('labs/'), label: 'Labs', key: 'labs' },
   { href: url('about/'), label: 'About', key: 'about' },
   { href: url('cv/'), label: 'CV', key: 'cv' },
 ]
@@ -19,7 +20,7 @@ const links = [
     <nav aria-label="Main">
       <ul>
         {links.map((l) => (
-          <li>
+          <li class={l.key === 'about' ? 'about-link' : undefined}>
             <a href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>
           </li>
         ))}
@@ -67,5 +68,10 @@ const links = [
     border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 8px;
   }
   .theme:hover { color: var(--text); background: var(--sunken); }
-  @media (max-width: 420px) { .name { font-size: 21px; } }
+  @media (max-width: 560px) {
+    .name { font-size: 18px; }
+    ul { gap: 12px; }
+    nav a { font-size: 14px; }
+    .about-link { display: none; }
+  }
 </style>

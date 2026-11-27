@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro'
 import { site, url } from '../lib/url'
 ---
 
-<Base title="About" current="about" description="About Mufaddal Hirani: final-year B.Sc. IT student in Mumbai, builder of Lyrigen, with hands-on experience installing CCTV and access-control systems since 2020.">
+<Base title="About" current="about" description="About Mufaddal Hirani: final-year BSc IT student focused on networking, Linux and IT infrastructure, with hands-on CCTV and IP-network experience.">
   <section class="wrap intro">
     <div>
       <p class="eyebrow">About</p>
-      <h1 class="h1">From cables<br />to <em>code.</em></h1>
+      <h1 class="h1">From cables<br />to <em>infrastructure.</em></h1>
     </div>
     <img
       class="portrait"
@@ -24,53 +24,51 @@ import { site, url } from '../lib/url'
   <section class="section">
     <div class="wrap prose">
       <p class="lede">
-        I’m Mufaddal, a final-year B.Sc. Information Technology student in the Mumbai area. I like taking an idea
-        all the way to something people can download and use, and I care about the details that make software feel finished.
+        I’m Mufaddal, a final-year B.Sc. Information Technology student in the Mumbai area.
+        I like understanding how a system works from the cable in the wall to the application on the screen —
+        and then making it reliable enough that nobody has to think about it.
       </p>
 
       <h2 class="h2">Hardware first</h2>
       <p>
-        I started with my hands. Since 2020 I’ve helped in my family’s security-systems business, installing
-        <strong>IP, Wi-Fi and analog CCTV cameras</strong> and <strong>biometric attendance and access systems</strong>
-        at a school, a construction site, shops and residential and commercial buildings. That meant running
-        low-voltage cabling, mounting and aiming cameras, setting up recorders and viewing software, and explaining
-        the finished system to the people who would use it. It taught me that technology only counts when it works on site,
-        for the person in front of you.
+        My most practical experience comes from helping with CCTV and computer-system work in my family’s business.
+        I have installed and configured <strong>IP cameras, DVRs and NVRs</strong>, worked with routers and switches,
+        run LAN cabling, assembled and repaired PCs, installed operating systems and helped customers understand
+        the finished setup. This was informal work alongside study, not salaried employment.
+      </p>
+      <p>
+        It taught me to start with the physical layer, ask what the user actually needs, test the whole path and
+        leave clear instructions behind. A camera that looks installed is not the same as a camera that records,
+        can be reached reliably and is easy to hand over.
       </p>
 
-      <h2 class="h2">Then support, then software</h2>
+      <h2 class="h2">Software as an automation tool</h2>
       <p>
-        In 2025 I joined <strong>Concentrix</strong> as a <strong>Level 2 Digital Case Manager</strong> for Optus, an
-        Australian telecom company. After two months of training I handled home Wi-Fi cases that first-level support
-        couldn’t solve: calling customers back, troubleshooting step by step and following up until the problem was
-        fixed. I resolved 50–60 escalated cases in my first month on the floor. I left in September 2025 to focus on my degree.
+        Alongside the field work, I build software that removes repetitive effort. <a href={url('work/lyrigen/')}>Lyrigen</a>
+        and Lyric Studio run local AI models on a normal Windows PC, manage model downloads and GPU dependencies,
+        and package the result as an offline-capable desktop application. <a href={url('work/extensions/')}>Browser extensions</a>
+        and <a href="https://github.com/mufaddalhirani/internet-saathi">Internet Saathi</a> show the same pattern:
+        a specific problem, a small tool and a usable release.
       </p>
       <p>
-        I’m completing my B.Sc. IT at Rizvi College (University of Mumbai). I repeated my second year in 2025–26 and
-        cleared every outstanding exam in 2026. That moved me onto the revised NEP&nbsp;2020 curriculum, which adds AI
-        modules and a <strong>minor in Statistics</strong>. I expect to graduate in mid-2027.
+        I use AI coding assistants to move faster. I treat them as tools, not as evidence: the design decisions,
+        testing, documentation and responsibility for what ships still have to be mine.
       </p>
+
+      <h2 class="h2">Current direction</h2>
       <p>
-        Alongside my studies I build software I want to use myself: <a href={url('work/lyrigen/')}>Lyrigen</a>, a music
-        player with AI-timed lyrics, and <a href={url('work/extensions/')}>browser extensions</a> for YouTube.
-        Music is the thread through all of it: I play electric and acoustic guitar and produce music, which is why my
-        biggest project is an audio app.
+        I am focusing on <strong>networking, Linux, Windows Server and automation</strong>. My next labs cover
+        Active Directory, VLANs and firewall rules, Ansible-driven Linux setup and service monitoring. I am also
+        beginning German at A1 because language is part of working effectively with users and colleagues.
       </p>
 
       <h2 class="h2">How I work</h2>
       <ul>
-        <li><strong>Finish things.</strong> A released, documented version beats a perfect plan.</li>
-        <li><strong>Write it down.</strong> READMEs, code comments that explain <em>why</em>, and honest changelogs.</li>
-        <li><strong>Respect the user.</strong> Local-first where possible, no tracking, and accessible interfaces.</li>
-        <li><strong>Use good tools well.</strong> I use AI coding assistants to move faster. The design decisions, the testing and the responsibility for every change are mine.</li>
+        <li><strong>Trace the whole path.</strong> Physical layer, network, system, application and user.</li>
+        <li><strong>Reproduce before fixing.</strong> A clear fault description saves hours of guessing.</li>
+        <li><strong>Write it down.</strong> Diagrams, runbooks and honest troubleshooting notes.</li>
+        <li><strong>Automate repeat work.</strong> Scripts and configuration management should make operations calmer, not more fragile.</li>
       </ul>
-
-      <h2 class="h2">Germany</h2>
-      <p>
-        After graduating I want to work in Germany. I like how German engineering teams value thoroughness,
-        documentation and doing things properly. I’m learning German, and I’m open to internships and junior roles,
-        remote or on site.
-      </p>
     </div>
   </section>
 
@@ -78,12 +76,14 @@ import { site, url } from '../lib/url'
     <div class="wrap">
       <dl class="facts">
         <div><dt>Based in</dt><dd>{site.location}</dd></div>
-        <div><dt>Languages</dt><dd>English (fluent) · Hindi, Urdu, Gujarati, Marathi · Arabic (reading) · German (learning)</dd></div>
-        <div><dt>Education</dt><dd>B.Sc. IT, University of Mumbai, minor in Statistics, 2027</dd></div>
+        <div><dt>Education</dt><dd>B.Sc. IT, Rizvi College of Engineering, University of Mumbai, expected 2027</dd></div>
+        <div><dt>Focus</dt><dd>Networking · Linux · Windows Server · Automation</dd></div>
+        <div><dt>Languages</dt><dd>English, Hindi, Urdu, Gujarati, Marathi · German (beginner)</dd></div>
         <div><dt>Outside work</dt><dd>Guitar, music production, treks</dd></div>
       </dl>
       <div class="actions">
         <a class="button primary" href={url('cv/')}>View CV</a>
+        <a class="button" href={url('labs/')}>See the lab plan</a>
         <a class="button" href={`mailto:${site.email}`}>Email me</a>
       </div>
     </div>

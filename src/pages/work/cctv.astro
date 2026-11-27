@@ -1,0 +1,103 @@
+---
+import Case from '../../layouts/Case.astro'
+import { site } from '../../lib/url'
+---
+
+<Case
+  title="Small-site CCTV & network support"
+  kicker="Field infrastructure"
+  description="Hands-on field notes on IP-camera installation, DVR/NVR configuration, LAN cabling, router and switch setup, troubleshooting and customer handover."
+  lede="The physical layer is where a network becomes real. These notes describe the kind of CCTV and small-network work I have done informally alongside my family’s technical work — without presenting it as salaried employment."
+  facts={[
+    ['Scope', 'IP cameras, DVR/NVR, routers, switches, LAN cabling'],
+    ['Role', 'Installation, configuration, troubleshooting and handover'],
+    ['Status', 'Independent hands-on experience'],
+  ]}
+  links={[
+    { href: `mailto:${site.email}`, label: 'Discuss a similar project' },
+  ]}
+>
+  <section class="chapter wrap">
+    <div class="chapter-grid">
+      <h2 class="h2">The system path</h2>
+      <div class="prose">
+        <p>
+          A working small-site surveillance system is a chain, not a camera. Power, cabling, switching,
+          addressing, recording, remote access and the user’s ability to retrieve footage all have to work.
+          I troubleshoot from one end of that chain to the other instead of guessing.
+        </p>
+        <pre class="diagram" role="img" aria-label="Generic small-site CCTV path: IP cameras connect through a PoE switch to a recorder, then to a router for the local network and remote access.">IP CAMERAS
+    │ power + data over Ethernet
+    ▼
+PoE SWITCH ──────────────┐
+    │                    │
+    ▼                    ▼
+ NVR / DVR          ADMIN WORKSTATION
+    │
+    ▼
+ ROUTER / LAN
+    │
+    ▼
+ REMOTE VIEWING</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter wrap">
+    <div class="chapter-grid">
+      <h2 class="h2">Physical layer</h2>
+      <div class="prose">
+        <ul>
+          <li>Mounting and aiming cameras for the required view.</li>
+          <li>Running and terminating LAN cabling, labelling runs and keeping cable paths tidy.</li>
+          <li>Checking power, connectors and link status before moving to software configuration.</li>
+          <li>Separating what is visibly installed from what is actually working end to end.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter wrap">
+    <div class="chapter-grid">
+      <h2 class="h2">Network &amp; recording</h2>
+      <div class="prose">
+        <ul>
+          <li>Configuring IP cameras, DVRs and NVRs, including recorder channels and viewing software.</li>
+          <li>Working with IP addresses, router settings, switches and local-network connectivity.</li>
+          <li>Checking that recording, playback and remote access work from the user’s side.</li>
+          <li>Diagnosing faults methodically: power, link, addressing, service, configuration, then escalation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter wrap">
+    <div class="chapter-grid">
+      <h2 class="h2">Customer handover</h2>
+      <div class="prose">
+        <p>
+          Technical work is incomplete if the customer cannot use it. I have helped with quotations, invoices,
+          equipment purchasing and supplier coordination, and explained the finished setup to the people who
+          would operate it.
+        </p>
+        <p class="muted">
+          Client names, addresses, device credentials and camera views are intentionally not published.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter wrap">
+    <div class="chapter-grid">
+      <h2 class="h2">What I took into IT operations</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>Start physical.</strong> A software problem can be a cable, power or link problem.</li>
+          <li><strong>Test the whole path.</strong> “Ping works” is not the same as “the service works”.</li>
+          <li><strong>Change one thing at a time.</strong> It makes faults reproducible and fixes explainable.</li>
+          <li><strong>Document the handover.</strong> Labels, diagrams and simple instructions reduce future incidents.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Case>

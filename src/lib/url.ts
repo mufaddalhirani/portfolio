@@ -7,10 +7,11 @@ export function url(path = ''): string {
 
 export const site = {
   name: 'Mufaddal Hirani',
-  role: 'Software developer',
+  role: 'IT infrastructure & networking',
   email: 'mufaddalhirani7@gmail.com',
   github: 'https://github.com/mufaddalhirani',
   linkedin: 'https://www.linkedin.com/in/mufaddal-hirani/',
   location: 'Vasai (Mumbai area), India',
-  updated: 'October 2026',
+  availability: 'Open to a paid full-time six-month internship from December 2026',
+  updated: 'November 2026',
 }

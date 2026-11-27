@@ -1,0 +1,129 @@
+---
+const layers = [
+  {
+    n: '01',
+    title: 'Field systems',
+    items: ['IP cameras', 'DVR / NVR', 'Structured cabling'],
+  },
+  {
+    n: '02',
+    title: 'Network layer',
+    items: ['Switching', 'IP addressing', 'Routing & Wi-Fi'],
+  },
+  {
+    n: '03',
+    title: 'Systems layer',
+    items: ['Linux', 'Windows Server', 'Virtualisation'],
+  },
+  {
+    n: '04',
+    title: 'Automation layer',
+    items: ['Ansible', 'Monitoring', 'Scripted workflows'],
+  },
+]
+---
+
+<figure class="focus-map">
+  <figcaption class="map-head">
+    <span>Current focus</span>
+    <span>Field experience → infrastructure engineering</span>
+  </figcaption>
+  <ol class="layers">
+    {layers.map((layer) => (
+      <li class="layer">
+        <span class="layer-n">{layer.n}</span>
+        <div>
+          <h2>{layer.title}</h2>
+          <p>{layer.items.join(' · ')}</p>
+        </div>
+        <span class="connector" aria-hidden="true"></span>
+      </li>
+    ))}
+  </ol>
+  <p class="map-note">Built from real CCTV and network work; expanded through documented Linux and automation labs.</p>
+</figure>
+
+<style>
+  .focus-map {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      var(--surface);
+    background-size: 28px 28px;
+    overflow: hidden;
+  }
+
+  .map-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .layers { list-style: none; margin: 0; padding: 0; }
+
+  .layer {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    align-items: center;
+    min-height: 88px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+  }
+
+  .layer:last-child { border-bottom: 0; }
+  .layer-n { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .layer h2 { font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .layer p { margin: 5px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  .connector {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    width: 44px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+
+  .connector::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .map-note {
+    margin: 0;
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+    background: var(--sunken);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 560px) {
+    .layer { grid-template-columns: 30px 1fr; gap: 10px; padding-inline: 16px; }
+    .connector { display: none; }
+    .map-head span:last-child { display: none; }
+  }
+</style>

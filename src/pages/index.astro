@@ -1,74 +1,82 @@
 ---
 import Base from '../layouts/Base.astro'
 import Shot from '../components/Shot.astro'
-import Clip from '../components/Clip.astro'
+import NetworkDiagram from '../components/NetworkDiagram.astro'
 import { site, url } from '../lib/url'
 
 const work = [
   {
     n: '01',
-    kind: 'Desktop app · 2026',
-    title: 'Lyrigen + Lyric Studio',
-    text: 'A local-first music player for Windows. Lyrics follow the singer syllable by syllable, songs mix into each other on the beat, and a companion Python app times lyrics with AI that runs on your own computer. No account, no telemetry.',
+    kind: 'Hands-on field systems',
+    title: 'Small-site CCTV & network support',
+    text: 'IP-camera installation, DVR/NVR configuration, router and switch setup, LAN cabling and client-facing troubleshooting. Real infrastructure work where the physical layer, the network and the person using it all have to agree.',
     facts: [
-      ['Stack', 'Electron, React, TypeScript, Web Audio API · Python, faster-whisper'],
-      ['Role', 'Solo: design, code, releases'],
-      ['Status', 'Version 3, Windows installer on GitHub'],
+      ['Scope', 'IP cameras, DVR/NVR, routers, switches, LAN cabling'],
+      ['Role', 'Independent field support alongside family work'],
+      ['Proof', 'Installation, configuration, handover and client communication'],
     ],
-    shot: { name: 'lyrigen-dj', alt: 'Lyrigen’s DJ screen: two decks with waveforms and BPM readouts, a mixer, the library and a sampler.', height: 900 },
-    href: url('work/lyrigen/'),
-    cta: 'Read the case study',
+    href: url('work/cctv/'),
+    cta: 'Read the field notes',
   },
   {
     n: '02',
-    kind: 'Browser extensions · 2026',
-    title: 'YouTube, on your terms',
-    text: 'Two Manifest V3 extensions. One adds the missing “Select all” button to YouTube Music by driving the page’s own components; the other strips YouTube down to the video you came for. Minimal permissions, no network requests, nothing collected.',
+    kind: 'Local AI infrastructure · 2026',
+    title: 'Lyrigen + Lyric Studio',
+    text: 'A Windows music player and companion Python tool that run speech and forced-alignment models locally. The interesting infrastructure problems are GPU dependencies, model downloads and caching, offline operation, process boundaries and reliable releases.',
     facts: [
-      ['Stack', 'JavaScript, Chrome Extensions MV3, DOM'],
-      ['Role', 'Solo'],
-      ['Status', 'Working; store releases in progress'],
+      ['Stack', 'Electron, TypeScript · Python, faster-whisper, CUDA'],
+      ['Role', 'Product design, implementation, documentation, releases'],
+      ['Status', 'Public Windows release and source repositories'],
     ],
-    shot: { name: 'focus-after', alt: 'YouTube’s home page with the Just This Video popup open: focus mode on, and the recommendation feed replaced by a single search box.', height: 857 },
+    shot: { name: 'lyrigen-dj', alt: 'Lyrigen’s DJ screen with two decks, waveforms, BPM readouts, a mixer, the library and a sampler.', height: 900 },
+    href: url('work/lyrigen/'),
+    cta: 'Read the technical case study',
+  },
+]
+
+const shipped = [
+  {
+    title: 'Internet Saathi',
+    text: 'Offline-first, multilingual digital-learning PWA and Android app.',
+    href: 'https://github.com/mufaddalhirani/internet-saathi',
+  },
+  {
+    title: 'Browser extensions',
+    text: 'Small Manifest V3 tools for YouTube Music and distraction-free viewing.',
     href: url('work/extensions/'),
-    cta: 'Read the case study',
   },
 ]
 ---
 
 <Base current="home">
   <section class="hero wrap" aria-labelledby="hero-title">
-    <p class="eyebrow">Software developer · Mumbai, India</p>
-    <h1 id="hero-title" class="display">Software,<br /><em>finished.</em></h1>
+    <p class="eyebrow">IT infrastructure &amp; networking · Mumbai, India</p>
+    <h1 id="hero-title" class="display">Systems,<br /><em>kept running.</em></h1>
     <div class="hero-foot">
       <p class="lede">
-        I’m <strong>Mufaddal Hirani</strong>, a final-year B.Sc.&nbsp;IT student. I build desktop and web apps
-        end to end, from the audio engine to the installer. Most recently: <strong>Lyrigen</strong>, a Windows
-        music player whose lyrics follow the voice word by word.
+        I’m <strong>Mufaddal Hirani</strong>, a final-year B.Sc. IT student with hands-on CCTV,
+        IP-network and computer-support experience. I’m moving deeper into Linux, Windows Server,
+        monitoring and automation — and I ship the tools I build.
       </p>
       <div class="hero-side">
-        <p class="status">Graduating mid-2027 · open to internships and junior roles, remote or in Germany</p>
+        <p class="status">{site.availability}</p>
         <div class="actions">
           <a class="button primary" href="#work">See the work</a>
-          <a class="button" href={url('cv/Mufaddal-Hirani-CV.pdf')}>Download CV (PDF)</a>
+          <a class="button" href={url('cv/')}>View CV</a>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="wrap hero-clip">
-    <Clip
-      name="lyrigen-lyrics-2"
-      label="Screen recording of Lyrigen playing a song: each lyric line lights up word by word in time with the singing, over a background made from the album cover."
-      caption="Lyrigen playing a bilingual Korean–English song. Each word lights up as it is sung. Muted recording."
-    />
+  <div class="wrap hero-map">
+    <NetworkDiagram />
   </div>
 
   <section id="work" class="section" aria-labelledby="work-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="work-title" class="h2">Selected work</h2>
-        <p class="muted mono">Everything here is my own code.</p>
+        <h2 id="work-title" class="h2">Selected systems work</h2>
+        <p class="muted mono">Field work, shipped software and documented engineering decisions.</p>
       </div>
 
       <ol class="work">
@@ -85,12 +93,38 @@ const work = [
               </dl>
               <a class="more" href={w.href}>{w.cta} <span aria-hidden="true">→</span></a>
             </div>
-            <a class="pic" href={w.href} tabindex="-1" aria-hidden="true">
-              <Shot name={w.shot.name} alt="" height={w.shot.height} sizes="(min-width: 1120px) 620px, 100vw" />
-            </a>
+            {w.shot ? (
+              <a class="pic" href={w.href} tabindex="-1" aria-hidden="true">
+                <Shot name={w.shot.name} alt="" height={w.shot.height} sizes="(min-width: 1120px) 620px, 100vw" />
+              </a>
+            ) : (
+              <a class="pic field-pic" href={w.href} tabindex="-1" aria-hidden="true">
+                <span class="field-label">Small-site system path</span>
+                <div class="field-path" aria-hidden="true">
+                  <span>Cameras</span><i>→</i><span>PoE switch</span><i>→</i><span>NVR</span><i>→</i><span>Router</span>
+                </div>
+                <div class="field-grid" aria-hidden="true">
+                  <span>Physical layer</span><span>IP network</span><span>Recording</span><span>Remote access</span>
+                </div>
+                <span class="field-foot">Install · configure · troubleshoot · hand over</span>
+              </a>
+            )}
           </li>
         ))}
       </ol>
+
+      <div class="shipped">
+        <p class="eyebrow">Also shipped</p>
+        <div class="shipped-grid">
+          {shipped.map((item) => (
+            <a href={item.href}>
+              <span>{item.title}</span>
+              <p>{item.text}</p>
+              <b aria-hidden="true">↗</b>
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -104,17 +138,17 @@ const work = [
         <article>
           <p class="eyebrow">Education</p>
           <h3 class="h3">B.Sc. Information Technology</h3>
-          <p class="muted">Rizvi College, University of Mumbai. Minor in Statistics. Graduating mid-2027.</p>
-        </article>
-        <article>
-          <p class="eyebrow">Work</p>
-          <h3 class="h3">Level 2 Digital Case Manager</h3>
-          <p class="muted">Concentrix, for Optus (Australia). Escalated home Wi-Fi support, 2025.</p>
+          <p class="muted">Rizvi College of Engineering, University of Mumbai. Networking and telecommunications specialisation. Expected 2027.</p>
         </article>
         <article>
           <p class="eyebrow">Hands-on</p>
-          <h3 class="h3">CCTV &amp; access-control installs</h3>
-          <p class="muted">IP, Wi-Fi and analog cameras, biometric systems and cabling, in my family’s business since 2020.</p>
+          <h3 class="h3">CCTV &amp; network field work</h3>
+          <p class="muted">Cameras, recorders, routers, switches, LAN cabling, PC builds and client-side troubleshooting.</p>
+        </article>
+        <article>
+          <p class="eyebrow">Current focus</p>
+          <h3 class="h3">Linux, infrastructure &amp; automation</h3>
+          <p class="muted">CCNA fundamentals, Windows Server, Ansible, monitoring and German A1.</p>
         </article>
       </div>
     </div>
@@ -123,14 +157,14 @@ const work = [
   <section class="section" aria-labelledby="now-title">
     <div class="wrap now">
       <div>
-        <h2 id="now-title" class="h2">Now</h2>
+        <h2 id="now-title" class="h2">Build log</h2>
         <p class="muted mono">Updated {site.updated}</p>
       </div>
       <ul class="now-list">
-        <li>Adding automated tests and continuous integration to Lyrigen.</li>
-        <li>Publishing both extensions on the Firefox, Edge and Chrome stores.</li>
-        <li>Getting a Roblox game I built in Luau, <em>Aura Strike RNG</em>, ready for release.</li>
-        <li>Learning German, and Java with Spring Boot.</li>
+        <li>Documenting a small-site CCTV and IP-network support workflow.</li>
+        <li>Building a Windows Server Active Directory home lab.</li>
+        <li>Automating Linux setup with Ansible and adding service monitoring.</li>
+        <li>Learning German at A1 while applying for infrastructure internships.</li>
       </ul>
     </div>
   </section>
@@ -143,7 +177,7 @@ const work = [
   .actions { display: flex; gap: 12px; flex-wrap: wrap; }
   @media (min-width: 900px) { .hero-foot { grid-template-columns: 1.1fr 0.9fr; } }
 
-  .hero-clip { margin-bottom: clamp(24px, 4vw, 48px); }
+  .hero-map { margin-bottom: clamp(24px, 4vw, 48px); }
 
   .work { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(64px, 9vw, 112px); }
   .item { display: grid; gap: 28px; align-items: center; }
@@ -158,11 +192,50 @@ const work = [
   .text .facts { grid-template-columns: 1fr; margin-bottom: 24px; }
   .text .facts > div { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 10px 0; }
   .text .facts dt { margin: 3px 0 0; }
-  .pic { display: block; transition: transform 0.25s; }
+  .pic { display: block; transition: transform 0.25s; min-width: 0; }
   .pic:hover { transform: translateY(-3px); }
 
-  .more { font-weight: 500; text-decoration: none; color: var(--accent); }
-  .more:hover { text-decoration: underline; }
+  .field-pic {
+    position: relative;
+    min-height: 420px;
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      var(--surface);
+    background-size: 24px 24px;
+    overflow: hidden;
+  }
+
+  .field-label, .field-foot { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .field-path { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 64px; flex-wrap: wrap; }
+  .field-path span {
+    flex: 1 1 90px;
+    display: grid;
+    place-items: center;
+    min-height: 72px;
+    padding: 12px;
+    border: 1px solid var(--text);
+    background: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    text-align: center;
+  }
+  .field-path i { color: var(--accent); font-style: normal; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 28px; background: var(--line); border: 1px solid var(--line); }
+  .field-grid span { padding: 14px; background: var(--surface); font-size: 13px; color: var(--muted); }
+  .field-foot { position: absolute; left: clamp(24px, 5vw, 48px); bottom: 24px; }
+
+  .shipped { margin-top: clamp(64px, 9vw, 112px); padding-top: 32px; border-top: 1px solid var(--line); }
+  .shipped-grid { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .shipped-grid { grid-template-columns: 1fr 1fr; } }
+  .shipped-grid a { position: relative; display: block; padding: 24px 48px 24px 24px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; background: var(--surface); }
+  .shipped-grid a:hover { border-color: var(--text); }
+  .shipped-grid span { font-size: 20px; font-weight: 600; }
+  .shipped-grid p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  .shipped-grid b { position: absolute; right: 20px; top: 22px; color: var(--accent); font-weight: 400; }
 
   .bg { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .bg article { border-top: 1px solid var(--text); padding-top: 20px; }

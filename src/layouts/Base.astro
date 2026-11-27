@@ -8,13 +8,13 @@ interface Props {
   title?: string
   description?: string
   /** Path of the page, used to mark the current nav item. */
-  current?: 'work' | 'about' | 'cv' | 'privacy' | 'home'
+  current?: 'work' | 'labs' | 'about' | 'cv' | 'privacy' | 'home'
   image?: string
 }
 
 const {
   title,
-  description = 'Mufaddal Hirani — software developer in Mumbai. Desktop and web apps in TypeScript and Python, including Lyrigen, a local-first music player with on-device AI lyric sync.',
+  description = 'Mufaddal Hirani — final-year BSc IT student focused on networking, Linux, IT infrastructure and automation, with hands-on CCTV and IP-network experience.',
   current = 'home',
   image = url('media/og.png'),
 } = Astro.props
@@ -57,7 +57,7 @@ const ogImage = new URL(image, Astro.site)
       url: new URL(url(''), Astro.site).href,
       image: new URL(url('media/portrait.jpg'), Astro.site).href,
       address: { '@type': 'PostalAddress', addressLocality: 'Vasai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Rizvi College of Arts, Science and Commerce, University of Mumbai' },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Rizvi College of Engineering, University of Mumbai' },
       knowsLanguage: ['en', 'hi', 'ur', 'gu', 'mr'],
       sameAs: [site.github, site.linkedin],
     })} />

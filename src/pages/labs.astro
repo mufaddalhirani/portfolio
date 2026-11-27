@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro'
+import { site, url } from '../lib/url'
+
+const labs = [
+  {
+    n: '01',
+    status: 'Next build',
+    title: 'Windows Server & Active Directory lab',
+    text: 'A small domain lab for employee onboarding, users and groups, DNS, Group Policy and a joined client.',
+    outputs: ['Network diagram', 'Onboarding runbook', 'Troubleshooting notes'],
+  },
+  {
+    n: '02',
+    status: 'Next build',
+    title: 'VLAN & firewall lab',
+    text: 'Separate management, staff, guest and camera networks, then test routing and firewall rules between them.',
+    outputs: ['Topology diagram', 'Config exports', 'Fault-and-fix log'],
+  },
+  {
+    n: '03',
+    status: 'Next build',
+    title: 'Ansible Linux bootstrap',
+    text: 'An idempotent playbook that creates users, hardens SSH, installs Docker and configures a host from scratch.',
+    outputs: ['Playbook repository', 'Idempotency test', 'README'],
+  },
+  {
+    n: '04',
+    status: 'Next build',
+    title: 'Monitoring & incident response',
+    text: 'Prometheus, Grafana and Alertmanager with service dashboards, alert rules and a written incident workflow.',
+    outputs: ['Dashboard export', 'Alert rules', 'Incident log'],
+  },
+]
+
+const learning = [
+  ['Networking', 'Cisco NetAcad: networking basics, IP addressing, switching, VLANs and routing'],
+  ['Linux', 'Debian/Ubuntu Server, users, permissions, systemd, logs, SSH and firewall basics'],
+  ['Automation', 'Git, Docker Compose, Ansible and infrastructure documentation'],
+  ['German', 'A1 study block: audio-first practice, vocabulary and short speaking sessions'],
+]
+---
+
+<Base title="Infrastructure labs" current="labs" description="Mufaddal Hirani’s infrastructure lab plan: Windows Server, Active Directory, VLANs, Linux automation and monitoring. Only completed work is linked.">
+  <section class="wrap intro">
+    <p class="eyebrow">Infrastructure build log</p>
+    <h1 class="h1">Learn it.<br /><em>Document it.</em><br />Prove it.</h1>
+    <p class="lede">
+      This page tracks the labs I’m using to turn hands-on field experience into repeatable IT-operations practice.
+      A lab is marked complete only when its configuration, diagrams and troubleshooting notes exist.
+    </p>
+  </section>
+
+  <section class="section lab-section" aria-labelledby="labs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="labs-title" class="h2">Lab queue</h2>
+        <p class="muted mono">No completed-work claims without a repository and documentation.</p>
+      </div>
+      <ol class="lab-list">
+        {labs.map((lab) => (
+          <li>
+            <span class="n">{lab.n}</span>
+            <div class="lab-copy">
+              <p class="status-line">{lab.status}</p>
+              <h3>{lab.title}</h3>
+              <p>{lab.text}</p>
+              <ul>
+                {lab.outputs.map((output) => <li>{output}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="learning-title">
+    <div class="wrap learning">
+      <div>
+        <p class="eyebrow">Study track</p>
+        <h2 id="learning-title" class="h2">What I’m learning now</h2>
+      </div>
+      <dl class="facts">
+        {learning.map(([k, v]) => (
+          <div><dt>{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap note">
+      <p class="eyebrow">Why publish a build log?</p>
+      <p>
+        The useful part of a home lab is not the number of services running. It is being able to explain the
+        topology, reproduce a fault, change one variable, test the result and leave a clear record. That is the
+        difference between following a tutorial and operating a system.
+      </p>
+      <a class="button primary" href={`mailto:${site.email}`}>Ask about my current work</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: clamp(56px, 10vw, 128px); padding-bottom: clamp(48px, 8vw, 96px); }
+  .intro .lede { max-width: 58ch; margin-top: 36px; }
+
+  .lab-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+  .lab-list li { display: grid; grid-template-columns: 48px 1fr; gap: 20px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+  .n { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 5px; }
+  .status-line { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .lab-copy h3 { font-size: clamp(21px, 3vw, 28px); font-weight: 500; line-height: 1.25; }
+  .lab-copy > p:not(.status-line) { margin: 12px 0 16px; color: var(--muted); max-width: 62ch; }
+  .lab-copy ul { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .lab-copy li::before { content: '□'; margin-right: 7px; color: var(--accent); }
+
+  .learning { display: grid; gap: 32px; }
+  @media (min-width: 900px) { .learning { grid-template-columns: 4fr 8fr; gap: 56px; } }
+  .learning .facts { grid-template-columns: 1fr 1fr; }
+  .learning .facts > div { padding-right: 24px; }
+
+  .note { max-width: 760px; }
+  .note > p:not(.eyebrow) { font-size: clamp(18px, 2.4vw, 22px); line-height: 1.6; color: var(--muted); margin-bottom: 32px; }
+</style>

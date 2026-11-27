@@ -1,12 +1,13 @@
 # mufaddalhirani.github.io/portfolio
 
-Personal portfolio of **Mufaddal Hirani**: software developer, final-year B.Sc. IT student.
+Personal portfolio of **Mufaddal Hirani**: final-year B.Sc. IT student focused on networking, Linux, IT infrastructure and automation.
 
 **Live:** https://mufaddalhirani.github.io/portfolio/
 
 ## Built with
 
-- [Astro](https://astro.build): static pages, no client framework. The only JavaScript on the site is the theme switch and the video autoplay, together a few hundred bytes.
+- [Astro](https://astro.build): static pages, no client framework. JavaScript is limited to the theme switch and optional video autoplay.
+- Content is positioned for NOC, network, Linux and IT-infrastructure roles. Field work is labelled as informal, and planned labs are not presented as completed projects.
 - Plain CSS with design tokens and light and dark themes.
 - Fonts (Instrument Serif, Geist, Geist Mono) are bundled from `@fontsource` and served from this site. No Google Fonts, no CDNs, no analytics, no cookies.
 - Images are pre-sized WebP with `srcset`. Demo videos are muted H.264 loops that load only on demand.
